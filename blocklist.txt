@@ -1,0 +1,14 @@
+# Discord wrapper blocklist
+# Lines starting with # are comments
+# Each line is a substring match against the full request URL
+
+# Sentry error reporting and CSP reports
+sentry.io
+
+# Discord telemetry
+/api/v9/science
+/api/v9/metrics
+
+# Additional tracking (uncomment if needed)
+# google-analytics.com
+# googletagmanager.com
