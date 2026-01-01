@@ -13,22 +13,22 @@ static const int DEFAULT_HEIGHT = 720;
 
 int main(int argc, char *argv[])
 {
-    gtk_init(&argc, &argv);
+	gtk_init(&argc, &argv);
 
-    // Create main window
-    GtkWidget *window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-    gtk_window_set_title(GTK_WINDOW(window), WINDOW_TITLE);
-    gtk_window_set_default_size(GTK_WINDOW(window), DEFAULT_WIDTH, DEFAULT_HEIGHT);
-    g_signal_connect(window, "destroy", G_CALLBACK(gtk_main_quit), NULL);
+	// Create main window
+	GtkWidget *window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
+	gtk_window_set_title(GTK_WINDOW(window), WINDOW_TITLE);
+	gtk_window_set_default_size(GTK_WINDOW(window), DEFAULT_WIDTH, DEFAULT_HEIGHT);
+	g_signal_connect(window, "destroy", G_CALLBACK(gtk_main_quit), NULL);
 
-    // Create webview and load Discord
-    WebKitWebView *webview = WEBKIT_WEB_VIEW(webkit_web_view_new());
-    webkit_web_view_load_uri(webview, DISCORD_URL);
+	// Create webview and load Discord
+	WebKitWebView *webview = WEBKIT_WEB_VIEW(webkit_web_view_new());
+	webkit_web_view_load_uri(webview, DISCORD_URL);
 
-    gtk_container_add(GTK_CONTAINER(window), GTK_WIDGET(webview));
-    gtk_widget_show_all(window);
+	gtk_container_add(GTK_CONTAINER(window), GTK_WIDGET(webview));
+	gtk_widget_show_all(window);
 
-    gtk_main();
+	gtk_main();
 
-    return 0;
+	return 0;
 }

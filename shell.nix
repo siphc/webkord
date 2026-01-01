@@ -1,8 +1,8 @@
 { pkgs ? import <nixpkgs> {} }:
   pkgs.mkShell {
-    nativeBuildInputs = with pkgs.buildPackages; [
+	nativeBuildInputs = with pkgs.buildPackages; [
 		# Dependencies
-    	python312Packages.pygobject3
+		python312Packages.pygobject3
 		gtk3
 		webkitgtk_4_1
 
