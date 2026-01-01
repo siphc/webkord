@@ -145,6 +145,14 @@ class DiscordWrapper:
 
         self.webview.connect("resource-load-started", on_resource_started)
 
+    def configure_settings(self):
+        """Apply performance and privacy settings."""
+        settings = self.webview.get_settings()
+
+        settings.set_enable_page_cache(False)
+        settings.set_hardware_acceleration_policy(WebKit2.HardwareAccelerationPolicy.NEVER)
+        settings.set_enable_smooth_scrolling(False)
+
     def build_ui(self):
         """Create window and webview."""
         self.window = Gtk.Window(title=WINDOW_TITLE)
@@ -154,6 +162,7 @@ class DiscordWrapper:
 
         self.content_manager = WebKit2.UserContentManager()
         self.webview = WebKit2.WebView.new_with_user_content_manager(self.content_manager)
+        self.configure_settings()
 
         if self.discover_mode:
             self.setup_discovery_logging()
