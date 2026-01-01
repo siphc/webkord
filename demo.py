@@ -153,6 +153,22 @@ class DiscordWrapper:
 		settings.set_hardware_acceleration_policy(WebKit2.HardwareAccelerationPolicy.NEVER)
 		settings.set_enable_smooth_scrolling(False)
 
+	def create_web_context(self):
+		"""Create WebContext with memory pressure settings and cache model."""
+		# Configure memory limit (in MB) and hard/soft thresholds (in percentage)
+		memory_settings = WebKit2.MemoryPressureSettings()
+		memory_settings.set_memory_limit(1024)
+		memory_settings.set_strict_threshold(0.75)
+		memory_settings.set_conservative_threshold(0.5)
+
+		# Create context with memory settings
+		context = WebKit2.WebContext(memory_pressure_settings=memory_settings)
+
+		# Use document viewer cache model (minimal caching)
+		context.set_cache_model(WebKit2.CacheModel.DOCUMENT_VIEWER)
+
+		return context
+
 	def build_ui(self):
 		"""Create window and webview."""
 		self.window = Gtk.Window(title=WINDOW_TITLE)
@@ -161,7 +177,13 @@ class DiscordWrapper:
 		self.window.connect("destroy", Gtk.main_quit)
 
 		self.content_manager = WebKit2.UserContentManager()
-		self.webview = WebKit2.WebView.new_with_user_content_manager(self.content_manager)
+		context = self.create_web_context()
+
+		# Create webview with both content manager and custom context
+		self.webview = WebKit2.WebView(
+			user_content_manager=self.content_manager,
+			web_context=context
+		)
 		self.configure_settings()
 
 		if self.discover_mode:
