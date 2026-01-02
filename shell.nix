@@ -2,6 +2,7 @@
   pkgs.mkShell {
 	nativeBuildInputs = with pkgs.buildPackages; [
 		# Dependencies
+		python312
 		python312Packages.pygobject3
 		gtk3
 		webkitgtk_4_1

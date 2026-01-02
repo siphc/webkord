@@ -152,6 +152,7 @@ class DiscordWrapper:
 		settings.set_enable_page_cache(False)
 		settings.set_hardware_acceleration_policy(WebKit2.HardwareAccelerationPolicy.NEVER)
 		settings.set_enable_smooth_scrolling(False)
+		settings.set_enable_write_console_messages_to_stdout(True)
 
 	def create_web_context(self):
 		"""Create WebContext with memory pressure settings and cache model."""
